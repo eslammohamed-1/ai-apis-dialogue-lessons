@@ -640,13 +640,13 @@ details.disclosure > .disc-body { margin-top: 2.2mm; padding-top: 2mm; border-to
   details.disclosure > summary::before { transition: none; }
 }
 
-@page{@top-left{content:"درس 04 · Prompt Caching (علاء وإسلام — المرجع التفصيلي)";}@top-right{content:"سلسلة AI APIs · Gemini أولاً";}}
+@page{@top-left{content:"درس 04 · Prompt Caching";}@top-right{content:"علاء وإسلام · Gemini APIs";}}
 </style>
 </head>
 <body>
 <div class="toolbar">
   <search>
-    <input aria-label="بحث في الدرس" id="searchBox" placeholder="🔎 ابحث في الدرس (مثلاً: total_cached_tokens، Client، with open، Traceback، argparse، OpenAI)..." type="search">
+    <input aria-label="بحث في الدرس" id="searchBox" placeholder="🔎 ابحث في الدرس (implicit, prefix, 4096, with open, Traceback)..." type="search">
   </search>
   <button id="darkBtn" type="button">🌙 وضع ليلي</button>
 </div>
@@ -659,19 +659,23 @@ details.disclosure > .disc-body { margin-top: 2.2mm; padding-top: 2mm; border-to
     <span class="hchip gold">⏱ مرجع تفصيلي · 35–45 دقيقة</span>
     <span class="hchip">✅ مراجَع على الدوكس الرسمية: ديسمبر 2026</span>
     <span class="hchip">🐍 <a href="https://drive.google.com/file/d/1eXHQhvZJCPWvYWwtWoENlZW1HuhX0bAY/view?usp=drivesdk" rel="noopener" target="_blank"><bdi dir="ltr">04-prompt-caching.py</bdi></a></span>
-    <span class="hchip">🧩 مبني على فكرة التوكنز (درس 15)</span>
+    <span class="hchip">🧩 متصل بـ <a href="01-function-calling.html">01</a> · <a href="02-structured-outputs.html">02</a> · <a href="03-reasoning.html">03</a></span>
+    <span class="hchip">🏠 <a href="../index.html">فهرس الدروس</a></span>
   </div>
   <div class="hero-goals">
     <div>✓ تفهم إزاي الكاش الضمني (<code>implicit</code>) بيطابق <b>بداية الطلب بالحرف (Prefix)</b> من غير أي إعداد إضافي.</div>
-    <div>✓ تتقن كل أدوات بايثون في الدرس: <code>import</code>، الكلاس مقابل الكائن <code>Client()</code>، <code>Path</code> و<code>__file__</code>، مقبض الملف <code>f</code> مقابل <code>f.read()</code>، الـ <code>f-strings</code>، الدوال <code>def</code>/<code>return</code>، و<code>argparse</code>.</div>
+    <div>✓ تتقن أدوات الملفات والوقت والبادئة في الدرس: <code>Path</code> و<code>__file__</code>، مقبض الملف <code>f</code> مقابل <code>f.read()</code>، <code>datetime</code>، <code>zip</code>، و<code>continue</code>.</div>
     <div>✓ تشخّص الأخطاء الصامتة والـ Tracebacks الحقيقية وتفرّق بين الأخطاء اللي تتعاد (Retryable) واللي ما تتعادش.</div>
   </div>
 </header>
 
 <nav aria-label="تنقل سريع" class="qnav">
-  <a href="#sec-problem">🧠 الفكرة والنموذج الذهني<span>المشكلة + فيزياء الـ Prefix</span></a>
-  <a href="#sec-code">💻 بناء الكود والمشروع<span>تشريح بايثون والـ SDK خطوة بخطوة</span></a>
-  <a href="#sec-lab">🧪 المختبر والأعطال والمرجع<span>الـ Terminal + الـ Tracebacks + المنصات</span></a>
+  <a href="#sec-problem">1 · المشكلة واللقطة<span>ليه فاتورة البوت ضربت في السما؟</span></a>
+  <a href="#sec-model">2 · النموذج الذهني<span>فيزياء Prefix Matching والكاش</span></a>
+  <a href="#sec-code">3 · بناء الكود الأساسي<span><code>with open</code> و<code>Path</code> و<code>usage</code></span></a>
+  <a href="#sec-project">4 · المشروع والمراجعة<span>مساعد المذاكرة + عين علاء</span></a>
+  <a href="#sec-lab">5 · المختبر والأعطال<span>الطرفية + <code>zip</code> + الـ Tracebacks</span></a>
+  <a href="#sec-ref">6 · المرجع والمنصات<span>القرار + OpenAI/Anthropic + الكود الكامل</span></a>
 </nav>
 
 <!-- ==================== STAGE 1 ==================== -->
@@ -682,7 +686,7 @@ details.disclosure > .disc-body { margin-top: 2.2mm; padding-top: 2mm; border-to
 </div>
 
 <div class="expect-note">
-  <b>نقطة البداية (من غير افتراضات مسبقة):</b> إسلام عارف من درس 15 يعني إيه «توكن» (وحدة تقطيع النص اللي بنتحاسب عليها)، وعارف في بايثون بس إزاي يخزّن قيمة بسيطة بـ <code>=</code> ويطبع بـ <code>print()</code> ويشوف النوع بـ <code>type()</code>. أي حاجة تانية في بايثون أو الـ SDK أو الطرفية هيتعلمها هنا مع علاء خطوة بخطوة لأول مرة.
+  <b>استمراراً لـ <a href="learner-state.md"><bdi dir="ltr">learner-state.md</bdi></a>:</b> إسلام بالفعل فاهم من الدروس 01–03 القواميس والدوال والـ <code>tuple</code> وفحص <code>None</code> و<code>argparse</code>. النهارده علاء بيعلمه إزاي يثبّت أول الكلام في الطلب عشان يفعّل الكاش، وبيشرح له من البداية كل أداة جديدة تظهر لأول مرة: مدير السياق <code>with open</code>، ومسارات <code>Path(__file__)</code>، والتاريخ <code>datetime</code>، و<code>zip</code>، و<code>continue</code>.
 </div>
 
 <div class="dialogue-wrap">
@@ -779,6 +783,28 @@ details.disclosure > .disc-body { margin-top: 2.2mm; padding-top: 2mm; border-to
     <div class="tl-bad"><b>❌ أي متغيّر فوق (وقت، اسم مستخدم، Request ID، سؤال):</b> بيكسر المطابقة بدري جداً، فالكاش ما يلقطش الكتيّب اللي تحته خالص!</div>
     <div class="tl-good"><b>✅ القاعدة الذهبية:</b> <b>الثابت فوق، والمتغيّر تحت</b> — محتاج تبعت الوقت أو اسم الموظف؟ حطهم في آخر الرسالة بعد الكتيّب!</div>
   </div>
+</div>
+
+<div class="frames-wrap">
+  <div class="frames-h">3 لقطات رقمية لحسبة الكاش على 5,000 توكن دخل: إيه اللي بيتدفع فعلياً؟</div>
+  <div class="frames-grid">
+    <div class="frame-card">
+      <span class="frame-tag">لقطة 1 · الطلب الأول (Miss)</span>
+      <div><code>cached=0 / total=5,000</code> (0.0%)</div>
+      <p style="margin:1.4mm 0 0">أول مرة السيرفر يقرأ الكتيّب: بيتعالج 100% بالسعر العادي (<code>1×</code>) ويتبني الكاش تلقائياً.</p>
+    </div>
+    <div class="frame-card">
+      <span class="frame-tag">لقطة 2 · الطلب التاني (Hit ✅)</span>
+      <div><code>cached=4,000 / total=5,000</code> (80.0%)</div>
+      <p style="margin:1.4mm 0 0">4,000 توكن بسعر 10% (خصم 90%): إجمالي التوفير الفعلي على دخل الطلب = <code>80% × 90% = 72%</code>!</p>
+    </div>
+    <div class="frame-card">
+      <span class="frame-tag">لقطة 3 · تغيير سطر فوق (كسر!)</span>
+      <div><code>cached=0 / total=5,000</code> (0.0%)</div>
+      <p style="margin:1.4mm 0 0">مجرد نقل الساعة أو السؤال قبل الكتيّب بيصفّر الكاش ويرجّعك تدفع 100% من غير أي Error!</p>
+    </div>
+  </div>
+  <div class="frames-foot">★ تذكّر الفرق الحسابي: <b>نسبة التوكنز المتكاشة (<code>80%</code>) × نسبة الخصم (<code>90%</code>) = <code>72%</code> توفير فعلي على فاتورة الدخل.</b></div>
 </div>
 
 <div class="dialogue-wrap">
@@ -1491,11 +1517,12 @@ AttributeError: 'NoneType' object has no attribute 'total_cached_tokens'</code><
 <div class="hub-wrap">
   <div class="hub-center">04 · Prompt Caching في خريطة السلسلة</div>
   <div class="hub-grid">
+    <div class="hub-node"><b><a href="01-function-calling.html">01</a> و<a href="02-structured-outputs.html">02</a> · الأدوات والقوالب</b>ثبّت تعريفات <code>tools</code> أو <code>schema</code> الثابتة فوق الطلب عشان تستفيد بالكاش.</div>
+    <div class="hub-node"><b><a href="03-reasoning.html">03</a> و<a href="05-streaming.html">05</a> · التفكير والبث</b>الكاش يخفض تكلفة مدخلات المحادثة حتى لو فعّلت التفكير والبث المباشر.</div>
     <div class="hub-node"><b>15 · Token Counting</b><code>total_cached_tokens</code> واحد من عدّادات <code>usage</code> الأساسية.</div>
     <div class="hub-node"><b>13 · File Inputs</b>ملف PDF كبير بتبعته مع كل سؤال؟ خلّيه أول الطلب عشان يتكاش!</div>
     <div class="hub-node"><b>14 · Conversation State</b>الكاش مش ذاكرة؛ الذاكرة هي <code>previous_interaction_id</code>.</div>
-    <div class="hub-node"><b>21 · File Search (RAG)</b>عندك مكتبة ضخمة؟ ابعت الحتت المهمة بس بدل الكل.</div>
-    <div class="hub-node"><b>09 · Batch API</b>خصم تاني (50%) للطلبات المجمّعة اللي مش مستعجلة.</div>
+    <div class="hub-node"><b>21 · RAG و09 · Batch API</b>لمكتبة ضخمة: اسحب الحتت المهمة فقط، وخصم 50% للمجمّع بالليل.</div>
   </div>
 </div>
 
@@ -1675,13 +1702,13 @@ print("كاش:", resp.usage.input_tokens_details.cached_tokens)</code></pre>
         percent = 100 * cached / total
         print(cached, total, f"{percent:.1f}%")
 
-
 def live():
     from pathlib import Path
     from google import genai
 
     client = genai.Client()
 
+    # الكتيّب الطويل: نفس النص بالحرف في كل سؤال (لازم يعدّي 4096 توكن)
     with open(Path(__file__).with_name("hr-policy.txt"), encoding="utf-8") as f:
         handbook = f.read()
 
@@ -1690,25 +1717,28 @@ def live():
         "ينفع أشتغل من البيت يوم الخميس؟",
     ]
     for q in questions:
+        # الترتيب هو السر: الثابت الأول، والمتغيّر في الآخر
         interaction = client.interactions.create(
             model="gemini-3.8-flash",
             input=handbook + "\n\n---\nالسؤال: " + q,
         )
         print(interaction.output_text)
+        # الدليل: قد إيه من الدخل اتقرا من الكاش
         u = interaction.usage
         hit = u.total_cached_tokens or 0
         print("كاش:", hit, "من", u.total_input_tokens, "توكن دخل")
-
-
 def project():
+    from pathlib import Path
     from datetime import datetime
     from pathlib import Path
     from google import genai
 
     client = genai.Client()
+    # نقرا المنهج مرة واحدة برّا الدالة عشان يفضل ثابت بالحرف (> 4,096 توكن)
     SYLLABUS = Path(__file__).with_name("course-syllabus.txt").read_text(encoding="utf-8")
 
     def ask_from_syllabus(student_name: str, question: str) -&gt; dict:
+        # الثابت فوق (SYLLABUS)، وكل المتغيّرات (الوقت + الاسم + السؤال) تحت!
         prompt = (
             f"{SYLLABUS}\n\n---\n"
             f"التاريخ: {datetime.now().strftime('%Y-%m-%d %H:%M')}\n"
@@ -1724,13 +1754,9 @@ def project():
             "cached_tokens": cached,
             "cache_ratio": round((cached / total_in) * 100, 1),
         }
-
-    print(ask_from_syllabus("إسلام", "إزاي أراجع الفصل الأول؟"))
-
-
+    print(ask_from_syllabus("إسلام", "كيف أراجع الحجة؟"))
 if __name__ == "__main__":
     import argparse
-
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["local", "1", "ex"])
     mode = parser.parse_args().mode
@@ -1758,7 +1784,7 @@ if __name__ == "__main__":
         <li><b>التغطية المرجعية الكاملة:</b> كل بلوك كود وأمر Terminal ومثال منصات خارجية وموجّه CLI مشروح بحوار كامل بين علاء وإسلام بدون أي بلوكات صامتة، مع تغطية أساسيات بايثون من الجذور (<code>import</code> مقابل <code>from ... import</code>، الكلاس <code>Client</code> مقابل الكائن <code>client</code>، <code>__file__</code> و<code>Path</code>، مقبض الملف <code>f</code> مقابل <code>f.read()</code>، <code>\n</code>، جمع النصوص مع التواريخ، الدوال <code>def</code>/<code>return</code> والـ Type Hints، فكّ الـ <code>tuple</code>، <code>break</code> مقابل <code>continue</code>، قراءة الـ Tracebacks الحقيقية، و<code>argparse</code>).</li>
         <li><b>التحقّق الفعلي من الكود:</b> اتشغّلت كل التجارب المحلية وتجارب الأخطاء (<code>f.read()</code> مرتين، <code>TypeError</code> مع التاريخ ومع <code>None</code>، <code>FileNotFoundError</code>، <code>ValueError</code> عند غياب <code>GEMINI_API_KEY</code> في <code>google-genai 1.73.1</code>، <code>AttributeError</code>، فحص <code>messages</code> المتداخلة، خطأ <code>argparse</code>، ودالة <code>local()</code> المستخرجة من الملف النهائي) فعلياً على <b>Python 3.14.6</b> والنتايج مطابقة بالحرف.</li>
         <li><b>مراجعة الدوكس الرسمية (ديسمبر 2026):</b> اتأكدنا من حد <code>4,096</code> توكن في <code>gemini-3.8-flash</code> وموديلات Gemini 4، وشرط الـ <code>2,050</code> توكن الجديدة في محادثات Gemini 4، وأسعار <code>$0.75</code> / <code>$0.075</code> السارية لحد 31 ديسمبر 2026، وتفاصيل حقل <code>Usage.total_cached_tokens</code>.</li>
-        <li><b>تحديث ذاكرة الكورس:</b> متسجلة بالكامل في <code>lesson/learner-state.md</code>.</li>
+        <li><b>تحديث ذاكرة الكورس:</b> متسجلة بالكامل في <a href="learner-state.md"><bdi dir="ltr">learner-state.md</bdi></a> ومتصلة بدروس <a href="01-function-calling.html">01</a> و<a href="02-structured-outputs.html">02</a> و<a href="03-reasoning.html">03</a> و<a href="05-streaming.html">05</a>.</li>
       </ul>
     </div>
   </details>

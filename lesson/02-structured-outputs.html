@@ -660,6 +660,7 @@ details.disclosure > .disc-body { margin-top: 2.2mm; padding-top: 2mm; border-to
     <span class="hchip">🐍 بايثون 3.14 + Pydantic v2</span>
     <span class="hchip">✅ مراجَع على دوكس Gemini الرسمية: ديسمبر 2026</span>
     <span class="hchip">📄 السكربت المرافق: <bdi dir="ltr">02-structured-outputs.py</bdi></span>
+    <span class="hchip">🏠 <a href="../index.html">فهرس الدروس</a></span>
   </div>
   <div class="hero-goals">
     <div>✓ تفهم آلية التوليد المقيَّد (Constrained Decoding) وتفرق بين <strong>ضمان الشكل</strong> و<strong>صحة المعنى</strong>.</div>
@@ -693,7 +694,7 @@ details.disclosure > .disc-body { margin-top: 2.2mm; padding-top: 2mm; border-to
   <div class="dialogue-wrap">
     <div class="dlg junior">
       <div class="who">إسلام</div>
-      <div class="msg">يا علاء، بعد ما اتعلّمنا الـ <code>dict</code> و<code>json.loads()</code> في الدرس الأول، جربت أكتب للموديل في الـ prompt: «أرجوك رد بـ JSON فقط فيه اسم العميل ورقم الطلب والتصنيف والاستعجال والملخص». أول يوم اشتغل زي الفل، تاني يوم كود البايثون وقع مرتين ورا بعض! ليه؟</div>
+      <div class="msg">يا علاء، بعد ما اتعلّمنا الـ <code>dict</code> و<code>json.loads()</code> في الدرس الأول، جربت أكتب للموديل في الـ prompt: «أرجوك رد بـ JSON فقط فيه اسم العميل ورقم الطلب والتصنيف والاستعجال والملخص». أول يوم اشتغل بانتظام من غير أخطاء، تاني يوم كود البايثون وقع مرتين ورا بعض! ليه؟</div>
     </div>
     <div class="dlg senior">
       <div class="who">علاء</div>
@@ -939,7 +940,7 @@ class Ticket(BaseModel):
     <div class="dlg senior">
       <div class="who">علاء</div>
       <div class="msg"><b>دي نقطة مهمة جداً يا إسلام!</b> في فرق ضخم بين حاجتين:
-        <br>• لما نكتب <code>order_id: str | None = Field(...)</code> <b>من غير</b> قيمة افتراضية (<code>default</code>)، كده المفتاح <code>"order_id"</code> نفسه يفضل <b>إجباري (required)</b>؛ يعني الموديل <em>لازم</em> يكتبه في الرد، لو لاقى الرقم يكتبه <code>"A-1042"</code>، ولو مالقهوش يكتب <code>"order_id": null</code> صراحةً. كده لو المفتاح اختفى خالص نعرف فوراً إن في خلل!
+        <br>• لما نكتب <code>order_id: str | None = Field(...)</code> <b>من غير</b> قيمة افتراضية (<code>default</code>)، كده المفتاح <code>"order_id"</code> نفسه يفضل <b>إجباري (required)</b>؛ يعني الموديل <em>لازم</em> يكتبه في الرد، لو لاقى الرقم يكتبه <code>"A-1042"</code>، ولو مالقهوش يكتب <code>"order_id": null</code> بشكل صريح. كده لو المفتاح اختفى خالص نعرف فوراً إن في خلل!
         <br>• ده كمان متطابق حرفياً مع نصيحة دوكس Gemini الرسمية اللي بتقول: الأفضل تخلي الحقول <code>required</code> وتسمح بقيمة <code>null</code> بدل ما تعمل حقول اختيارية بتزوّد التفرّعات جوه محرّك الـ Grammar.
       </div>
     </div>
@@ -1470,7 +1471,7 @@ data = json.loads(resp.output_text)</code></pre>
       <b>سؤال 1: لماذا أضافت خطوة <code>Ticket</code> حقل <code>order_id: str | None = Field(...)</code> بدون <code>= None</code>؟</b>
       <details class="disclosure">
         <summary><span>تحقّق من الإجابة</span></summary>
-        <div class="disc-body">عشان يظل المفتاح <code>order_id</code> ضمن قائمة <code>required</code> في الـ Schema؛ فيُجبر الموديل يكتب <code>null</code> صراحة لو الرقم مجهول بدل ما يحذف المفتاح من الأساس (وده كمان بيقلل تفرعات محرك الـ Grammar في Gemini).</div>
+        <div class="disc-body">عشان يظل المفتاح <code>order_id</code> ضمن قائمة <code>required</code> في الـ Schema؛ فيُجبر الموديل يكتب <code>null</code> بوضوح لو الرقم مجهول بدل ما يحذف المفتاح من الأساس (وده كمان بيقلل تفرعات محرك الـ Grammar في Gemini).</div>
       </details>
     </div>
     <div class="q-card">
@@ -1592,7 +1593,7 @@ resp = client.chat.completions.create(
         },
     },
 )</code></pre>
-      <div class="code-note">بعض المزودين وراء OpenRouter يشترطوا ضبط <code>additionalProperties: False</code> صراحةً في السكيما.</div>
+      <div class="code-note">بعض المزودين وراء OpenRouter يشترطوا ضبط <code>additionalProperties: False</code> بوضوح في السكيما.</div>
     </div>
   </div>
 
@@ -1631,7 +1632,25 @@ resp = client.chat.completions.create(
     </table>
   </div>
 
-  <h3 class="scene-h">معجم الدرس (المصطلحات الإنجليزية ومعناها في الكود)</h3>
+  <h3 class="scene-h">خريطة الربط ببقية دروس السلسلة + المعجم</h3>
+  <div class="hub-wrap">
+    <div class="hub-center">★ موقع 02 · Structured Outputs في مسار السلسلة</div>
+    <div class="hub-grid">
+      <div class="hub-node">
+        <b><a href="01-function-calling.html">01 · Function Calling</a></b>
+        <p>تستخدم نفس الـ JSON Schema في أدوات الموديل، وتدمجهم لنداء دوال ثم تسليم نتيجة منظمة.</p>
+      </div>
+      <div class="hub-node">
+        <b><a href="03-reasoning.html">03 · Reasoning</a> و<a href="04-prompt-caching.html">04 · Caching</a></b>
+        <p>الموديل يفكّر الأول في المسودة، والكاش يثبت الـ <code>schema</code> الثابتة فوق لتقليل التكلفة.</p>
+      </div>
+      <div class="hub-node">
+        <b><a href="05-streaming.html">05 · Streaming</a></b>
+        <p>مع البث المباشر، قطع الـ JSON تصل ناقصة؛ لا تشغّل <code>model_validate_json()</code> إلا بعد <code>completed</code>.</p>
+      </div>
+    </div>
+  </div>
+
   <div class="gloss-grid">
     <div class="g-item"><b>Schema (المخطط / العقد)</b><p>وصف قياسي يحدد أسماء الحقول وأنواعها والمطلوب منها قبل استلام البيانات.</p></div>
     <div class="g-item"><b>BaseModel (الأساس في Pydantic)</b><p>الكلاس الأب اللي بتورث منه عشان تتحقق من البيانات وتصدّر JSON Schema بسطر واحد.</p></div>
@@ -1652,7 +1671,7 @@ resp = client.chat.completions.create(
     <h3>روابط المرجع والتوثيق الرسمي والسكربت</h3>
     <ul style="margin:1.5mm 0 0;padding-inline-start:4.5mm">
       <li><span>ملف السكربت الكامل (Google Drive):</span> <a href="https://drive.google.com/file/d/1tggoXAA6PZsCoFqpZzMDEEJC9AjXrHtv/view?usp=drivesdk" target="_blank" rel="noopener">02-structured-outputs.py</a></li>
-      <li><span>توثيق Gemini الرسمي (Structured Outputs):</span> <a href="https://aistudio.google.com/docs/structured-output" target="_blank" rel="noopener">aistudio.google.com/docs/structured-output</a></li>
+      <li><span>توثيق Gemini الرسمي (Structured Outputs):</span> <a href="https://aistudio.google.com/docs/structured-output" target="_blank" rel="noopener">aistudio.google.com/docs/structured-output</a> · <a href="https://ai.google.dev/gemini-api/docs/structured-output" target="_blank" rel="noopener">ai.google.dev/gemini-api/docs/structured-output</a></li>
       <li><span>نظرة عامة على Interactions API:</span> <a href="https://aistudio.google.com/docs/interactions-overview" target="_blank" rel="noopener">aistudio.google.com/docs/interactions-overview</a></li>
       <li><span>توثيق Pydantic JSON Schema:</span> <a href="https://docs.pydantic.dev/latest/concepts/json_schema/" target="_blank" rel="noopener">docs.pydantic.dev/latest/concepts/json_schema/</a></li>
       <li><span>مخرجات OpenAI المنظمة:</span> <a href="https://developers.openai.com/api/docs/guides/structured-outputs" target="_blank" rel="noopener">developers.openai.com/.../structured-outputs</a></li>
@@ -1692,18 +1711,20 @@ def main_example():
 
     client = genai.Client()
 
+    # الفورم: شكل الرد اللي عايزه بالظبط، بالأنواع والأوصاف
     class Ticket(BaseModel):
         customer: str = Field(description="Customer full name")
         order_id: str | None = Field(description="Order id if mentioned, else null")
         category: Literal["shipping", "refund", "product", "other"]
         urgency: int = Field(description="1 = low ... 5 = very urgent")
         summary: str = Field(description="One short sentence")
-
+    # الإيميل الخام زي ما وصل من العميل
     email = (
         "أنا منى سمير، طلبي A-1042 متأخر أسبوع ومحدش بيرد! "
         "لو موصلش بكرة عايزة فلوسي ترجع."
     )
 
+    # الطلب: الإيميل + الفورم في response_format
     interaction = client.interactions.create(
         model="gemini-3.8-flash",
         input="استخرج بيانات التذكرة من الإيميل ده:\n" + email,
@@ -1713,11 +1734,11 @@ def main_example():
             "schema": Ticket.model_json_schema(),
         },
     )
+    # الرد نص JSON مضمون الشكل… والمعنى عليك إنت
     ticket = Ticket.model_validate_json(interaction.output_text)
     if not 1 <= ticket.urgency <= 5:
         raise ValueError("urgency برا المدى")
     print(ticket.category, ticket.urgency, ticket.order_id)
-
 
 def project_example():
     from typing import Literal
@@ -1744,13 +1765,12 @@ def project_example():
             },
         )
         card = QuizCard.model_validate_json(inter.output_text)
+        # فحص المعنى (الشكل مضمون بالـ schema، بس العدد والمدى علينا!)
         if len(card.choices) != 4 or not 0 <= card.correct_index <= 3:
             raise ValueError("البطاقة فيها عدد اختيارات أو مؤشر إجابة غير منطقي")
         return card
-
     print(build_quiz_card("القضية المنطقية جملة خبرية تحتمل الصدق أو الكذب.").model_dump_json())
-
-
+    
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()

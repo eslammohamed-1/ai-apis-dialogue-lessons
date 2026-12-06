@@ -640,13 +640,13 @@ details.disclosure > .disc-body { margin-top: 2.2mm; padding-top: 2mm; border-to
   details.disclosure > summary::before { transition: none; }
 }
 
-@page{@top-left{content:"درس 01 · Function Calling (علاء وإسلام — المرجع التفصيلي)";}@top-right{content:"سلسلة AI APIs · Gemini أولاً";}}
+@page{@top-left{content:"درس 01 · Function Calling";}@top-right{content:"علاء وإسلام · Gemini APIs";}}
 </style>
 </head>
 <body>
 <div class="toolbar">
   <search>
-    <input aria-label="بحث في الدرس" id="searchBox" placeholder="🔎 ابحث في الدرس (مثلاً: call_id، previous_interaction_id، **call.arguments، json.loads، OpenAI)..." type="search">
+    <input aria-label="بحث في الدرس" id="searchBox" placeholder="🔎 ابحث في الدرس (tools, call_id, next, **, Traceback)..." type="search">
   </search>
   <button id="darkBtn" type="button">🌙 وضع ليلي</button>
 </div>
@@ -660,6 +660,7 @@ details.disclosure > .disc-body { margin-top: 2.2mm; padding-top: 2mm; border-to
     <span class="hchip">✅ مراجَع على الدوكس الرسمية: ديسمبر 2026</span>
     <span class="hchip">🐍 <a href="https://drive.google.com/file/d/1dE5qVPlly7JPgwyvbUTf1mHPSvli6rz0/view?usp=drivesdk" rel="noopener" target="_blank"><bdi dir="ltr">01-function-calling.py</bdi></a></span>
     <span class="hchip">🧩 أول درس في السلسلة (الأساس)</span>
+    <span class="hchip">🏠 <a href="../index.html">فهرس الدروس</a></span>
   </div>
   <div class="hero-goals">
     <div>✓ تفهم إن الموديل «بيطلب» الدالة بالوصف والـ arguments، وإن كودك هو المنفّذ الوحيد وصاحب قرار الأمان.</div>
@@ -669,9 +670,12 @@ details.disclosure > .disc-body { margin-top: 2.2mm; padding-top: 2mm; border-to
 </header>
 
 <nav aria-label="تنقل سريع" class="qnav">
-  <a href="#sec-problem">🧠 الفكرة والنموذج الذهني<span>حكاية المتجر + تشبيه الجرسون والمطبخ</span></a>
-  <a href="#sec-code">💻 بناء الكود والمشروع<span>تشريح بايثون والـ SDK خطوة بخطوة</span></a>
-  <a href="#sec-lab">🧪 المختبر والأعطال والمرجع<span>الـ Terminal + الـ Tracebacks + المنصات</span></a>
+  <a href="#sec-problem">1 · المشكلة والقصة<span>موديل ذكي بس مالوش إيدين!</span></a>
+  <a href="#sec-model">2 · النموذج الذهني<span>تشبيه الجرسون والمطبخ + اللفتين</span></a>
+  <a href="#sec-code">3 · بناء الكود الأساسي<span>بايثون و<code>tools</code> خطوة بخطوة</span></a>
+  <a href="#sec-project">4 · المشروع والمراجعة<span>مساعد المذاكرة + عين علاء</span></a>
+  <a href="#sec-lab">5 · المختبر والأعطال<span>الطرفية + الـ Tracebacks + التمارين</span></a>
+  <a href="#sec-ref">6 · المرجع والمنصات<span>القرار + OpenAI + السكربت الكامل</span></a>
 </nav>
 
 <!-- ==================== STAGE 1 ==================== -->
@@ -1428,11 +1432,12 @@ ValueError: No API key was provided. Please pass a valid API key. Learn how to c
 <div class="hub-wrap">
   <div class="hub-center">01 · Function Calling في خريطة السلسلة</div>
   <div class="hub-grid">
-    <div class="hub-node"><b>02 · Structured Outputs</b>نفس الـ JSON Schema، بس للرد نفسه مش لطلب دالة.</div>
+    <div class="hub-node"><b><a href="02-structured-outputs.html">02 · Structured Outputs</a></b>نفس الـ JSON Schema، بس للرد النهائي مش لطلب دالة.</div>
+    <div class="hub-node"><b><a href="03-reasoning.html">03 · Reasoning &amp; Thinking</a></b>التفكير بيحسّن اختيار الأداة و<code>arguments</code> في المهام المتفرعة.</div>
+    <div class="hub-node"><b><a href="04-prompt-caching.html">04 · Caching</a> و<a href="05-streaming.html">05 · Streaming</a></b>توفير كاش الأدوات المتكررة وبث <code>arguments_delta</code> لايف.</div>
     <div class="hub-node"><b>08 · Web Search</b>أداة جاهزة بتشتغل عند جوجل بدل ما تكتب دالة عندك.</div>
     <div class="hub-node"><b>12 · Code Execution</b>أداة جاهزة تانية: الموديل يكتب كود ويشغّله في sandbox.</div>
-    <div class="hub-node"><b>14 · Conversation State</b><code>previous_interaction_id</code> هو اللي بيوصل اللفتين.</div>
-    <div class="hub-node"><b>20 · Rate Limits</b>لفتين لكل سؤال = ضعف النداءات على الـ quota.</div>
+    <div class="hub-node"><b>14 · State و20 · Rate Limits</b><code>previous_interaction_id</code> بيوصل اللفتين، وكل سؤال باثنين نداء.</div>
   </div>
 </div>
 
@@ -1713,7 +1718,7 @@ def project_example():
         )
         return final.output_text
     print(ask_tutor("اشرح ملاحظات الدرس logic-03"))
-
+    
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
@@ -1742,7 +1747,7 @@ if __name__ == "__main__":
         <li><b>التحقّق الفعلي من الكود:</b> اتشغّل السكربت المرفق <code>01-function-calling.py local</code> وكل التجارب المحلية (<code>show_order</code> بـ <code>number</code> مقابل <code>"number"</code>، فحص <code>KeyError</code> مقابل <code>.get()</code>، خطأ <code>StopIteration</code>، خطأ اختلاف المفتاح مع <code>**</code>، خطأ فك نص JSON بـ <code>**</code>، غياب <code>GEMINI_API_KEY</code> مع <code>google-genai 1.73.1</code>، و<code>json.dumps(..., ensure_ascii=False)</code>) فعلياً على <b>Python 3.14.6</b> ونتايجها مطابقة بالحرف. نداءات الـ API الحية معلّمة كمثال توضيحي عشان مش بنحط مفاتيح حية.</li>
         <li><b>تصحيحات مقارنة بالنسخة الأصلية:</b> إزالة 22 بلوك حوار آلي (178 <code>dxline</code>)، إصلاح وسم <code>&lt;bdi&gt;</code> اللي كان مطبوع كحروف خام جوه <code>&lt;pre&gt;</code>، إصلاح مثال رموز <code>\u0627</code> في شرح <code>ensure_ascii=False</code>، ونقل مختبرات <code>local()</code> والأمثلة لما بعد الشرح التدريجي.</li>
         <li><b>مراجعة الدوكس الرسمية (ديسمبر 2026):</b> اتأكدنا من خطوات <code>interaction.steps</code> (<code>function_call</code> و<code>function_result</code> و<code>call_id</code>) وأوضاع <code>tool_choice</code> (<code>auto / any / none / validated</code>) في مصادر <code>google-genai</code> الرسمية.</li>
-        <li><b>تحديث ذاكرة الكورس:</b> متسجلة في <code>lesson/learner-state.md</code>.</li>
+        <li><b>تحديث ذاكرة الكورس:</b> متسجلة بالكامل في <a href="learner-state.md"><bdi dir="ltr">learner-state.md</bdi></a>، وبتبني عليها دروس <a href="02-structured-outputs.html">02</a> و<a href="03-reasoning.html">03</a> و<a href="04-prompt-caching.html">04</a> و<a href="05-streaming.html">05</a>.</li>
       </ul>
     </div>
   </details>
