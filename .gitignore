@@ -1,0 +1,8 @@
+.DS_Store
+**/.DS_Store
+*.zip
+lesson/كل الدروس/
+__pycache__/
+*.pyc
+.venv/
+.env
