@@ -4,7 +4,7 @@
 
 - **Course name:** سلسلة AI APIs · Gemini أولاً
 - **Language / main libraries:** Python 3.14, `google-genai` 1.73+ (Interactions API)
-- **Last updated after lesson:** L03 · Reasoning & Thinking (`2026-12-06`)
+- **Last updated after lesson:** L05 · Streaming (`2026-12-06`)
 
 ## Lessons completed
 
@@ -14,6 +14,7 @@
 | 02 | Structured Outputs *(full reference edition)* | `02-structured-outputs.py` / `Ticket` & `QuizCard` | 2026-12-06 |
 | 03 | Reasoning & Thinking *(full reference edition)* | `03-reasoning.py` / `answer_student` | 2026-12-06 |
 | 04 | Prompt Caching *(revised earlier as reference template)* | `04-prompt-caching.py` / `step04_cached_syllabus.py` | 2026-12-06 |
+| 05 | Streaming *(full reference edition)* | `05-streaming.py` / `stream_explanation` | 2026-12-06 |
 
 ## Concept ledger
 
@@ -44,6 +45,8 @@
 | `set` `{...}` / `set(...)`, `len(set(...))`, `!=`, `and`, `{}` vs `set()` | introduced | L03 | Detecting duplicate assignments automatically |
 | Inline conditional (`A if cond else B`), short-circuit `or []` / `or 0`, default param `= "quick"` | introduced | L03 | Protecting `for` loops against `TypeError: 'NoneType' object is not iterable` |
 | Dynamic dict assignment (`cfg[k] = v`) & `raise RuntimeError(...)` | introduced | L03 | Injecting `thinking_summaries` only for `"proof"` mode; failing loudly on `incomplete` |
+| `Iterator` (`stream`), `print(..., end="", flush=True)` (Line Buffering) | introduced | L05 | Bypassing terminal line buffering for instant word-by-word rendering |
+| `parts.append()`, `"".join(parts)`, multi-assignment (`a, b = ...`), `break`, `chunks + ending` | introduced | L05 | Efficient chunk assembly vs immutable `+=` and `.strip()` word-merging traps |
 
 ### Domain / AI API concepts
 
@@ -62,6 +65,8 @@
 | Thinking / Reasoning (`thinking_level`, `thinking_summaries`, hidden scratchpad) | mastered | L03 | Controlling latency/accuracy across `low`/`medium`/`high` (+ `minimal`/`xhigh`) |
 | Shared output cap (`max_output_tokens`) & `status == "incomplete"` + `total_thought_tokens` | mastered | L03 | Thought tokens billed at output rate; truncates answer if budget is choked |
 | `interaction.steps` (`thought` vs `model_output`) & Stateful vs Stateless `Thought Signatures` | mastered | L03 | Automatic via `previous_interaction_id`; manual resend required when `store=False` |
+| SSE Streaming (`stream=True`, TTFT, `step.delta`, `interaction.completed`, `error`) | mastered | L05 | Lowering Time To First Token (~1s); accumulating text (`usage` arrives only at completion, no `steps`) |
+| Separating UI Display from DB Persistence & Combining Streams (`thought_summary`, `arguments_delta`, JSON) | mastered | L05 | Only save after `completed = True`; guard with `delta.type == "text"` against `AttributeError` |
 
 ## Misconceptions log
 
@@ -77,9 +82,11 @@
 | Thought smaller `max_output_tokens` saves money safely on thinking models | L03 | resolved in L03 (causes `status="incomplete"` & still bills generated thoughts; lower `thinking_level` instead) |
 | Thought `step.summary` is literal raw thinking and is always a `list` | L03 | resolved in L03 (`summary` is diagnostic and can be `None`; guard with `step.summary or []`) |
 | Thought `thinking_summaries="none"` avoids thinking token charges | L03 | resolved in L03 (billed on `total_thought_tokens` at output rate regardless of summaries) |
+| Thought Streaming makes generation cheaper/faster overall or sends full text in last delta / `completed` | L05 | resolved in L05 (improves TTFT only; accumulate deltas manually via `parts.append`) |
+| Saved streamed text as soon as the `for` loop finished without checking `completed` | L05 | resolved in L05 (`completed` flag / `error` branch distinguishes display from persistence) |
 
-## Open gaps / next lessons (L05 · Streaming onward) should cover
+## Open gaps / next lessons (L06 · Embeddings onward) should cover
 
-- Streaming thinking & structured outputs (`stream=True`, `step.delta`, `thought_summary` vs `text` delta events) so users see progress immediately during reasoning.
+- Embeddings, vector similarity, cosine distance, and semantic retrieval (`06-embeddings`).
 - Context managers (`with`), `Path`, and cache economics covered in L04 (already revised).
-- Combining `Function Calling` (L01) + `Structured Outputs` (L02) + `Reasoning` (L03) + `Prompt Caching` (L04) cleanly in multi-turn pipelines.
+- Combining `Function Calling` (L01) + `Structured Outputs` (L02) + `Reasoning` (L03) + `Prompt Caching` (L04) + `Streaming` (L05).
