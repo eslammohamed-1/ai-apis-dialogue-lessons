@@ -11,7 +11,7 @@ Review the complete lesson before delivery. Go through this list explicitly, cha
 
 ## Length and structure
 
-- [ ] Follows the 6-stage arc: Problem Hook (no code/CLI dump) → Visual Mental Model → Incremental Core Code → Production Function & Reverse Review → Hands-On Lab/CLI & Practice → Engineering Reference & Cross-Provider Comparison.
+- [ ] Follows the 6-stage arc: Problem Hook (no code/CLI dump) → Visual Mental Model → Incremental Core Code → Production Function/Feature & Reverse Review → Hands-On Lab & Practice → Engineering Reference & Comparisons.
 - [ ] New-concept count fits one lesson, or the lesson is split into parts with a stated plan.
 - [ ] Quality and depth in the last stages match the first stages.
 - [ ] Checkpoints appear at key stage transitions and add a new angle.
@@ -19,9 +19,9 @@ Review the complete lesson before delivery. Go through this list explicitly, cha
 ## Coverage
 
 - [ ] Every source concept appears in the lesson or is explicitly flagged as excluded.
-- [ ] Every programming construct needed by the code is taught in dialogue before or at first use — never skimmed in a one-line note (`import` vs `from ... import`, Class vs Object `()`, `__file__`/`__name__`, file handle `f` vs `f.read()`, `\n`, indentation, `def` parameters vs arguments, `return` vs `print`, dot vs `[]`, CLI flags/env vars, `argparse`).
-- [ ] Zero "silent" code or CLI blocks: every Python, Terminal, cross-provider, and lab block is unpacked in dialogue between Alaa and Islam.
-- [ ] Includes a real multi-line Python Traceback reading walkthrough (bottom-up diagnosis) plus retryable vs non-retryable service errors.
+- [ ] Every language construct needed by the code is taught in dialogue before or at first use — never skimmed in a one-line note (variables/`let`/`const`, types & conversion/coercion, `import`/modules, Class vs Object `()`, scope/indentation, `def`/`function` parameters & `return` vs `print`/`console.log`, dot vs `[]`, CLI flags/env vars when used).
+- [ ] Zero "silent" code or CLI blocks: every source code snippet, terminal/console command, comparison example, and lab block is unpacked in dialogue between Alaa and Islam.
+- [ ] Includes a real runtime failure/error-reading walkthrough (Python traceback bottom-up OR JS `TypeError`/`ReferenceError`/silent `NaN` diagnosis), plus retryable vs non-retryable service errors when external APIs apply.
 - [ ] The advanced topic and language fundamentals progress together.
 - [ ] Full code is explainable from earlier scenes.
 

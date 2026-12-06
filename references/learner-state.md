@@ -17,7 +17,7 @@ Use this file as course memory for Islam across a lesson series. Copy it into th
 ## Course
 
 - **Course name:** …
-- **Language / main libraries:** Python 3.x, …
+- **Language / runtime / libraries:** Python 3.x / JavaScript (ES202x, Browser + Node.js) / …
 - **Last updated after lesson:** …
 
 ## Lessons completed
@@ -32,21 +32,21 @@ Use this file as course memory for Islam across a lesson series. Copy it into th
 
 | Concept | Level | First taught in | Notes |
 |---|---|---|---|
-| assignment `=` | introduced | L1 | |
-| `print()` / `type()` | practiced | L1 | |
-| str / int / bool | … | … | |
-| list + zero-based index | … | … | |
-| dict + key access | … | … | |
-| function definition vs call | … | … | |
-| parameters vs arguments | … | … | |
-| `return` vs `print` | … | … | |
-| indentation / blocks | … | … | |
-| `import` / `from … import …` | … | … | |
+| binding & variables (`=` / `let`, `const`, `var`) | introduced | L1 | |
+| observation & inspection (`print`/`type`, `console.log`/`typeof`) | practiced | L1 | |
+| primitives (`str`/`int`/`bool`/`undefined`/`null`/`None`) | … | … | |
+| arrays / lists + zero-based index | … | … | |
+| dicts / objects + key access | … | … | |
+| conversion, coercion, truthiness, strict `===` vs `==` | … | … | (when applicable) |
+| function definition vs call, parameters vs arguments | … | … | |
+| `return` vs `print` / `console.log` | … | … | |
+| scope & blocks (indentation or `{}` / closures) | … | … | |
+| `import` / modules | … | … | |
 | class vs object, attributes, methods | … | … | |
 | dot vs key vs index access | … | … | |
-| exceptions + reading traceback | … | … | |
-| type hints vs runtime | … | … | |
-| environment variables / secrets | … | … | |
+| exceptions + reading traceback / stack trace | … | … | |
+| type hints vs dynamic runtime | … | … | |
+| environment variables / secrets | … | … | (when APIs/backend apply) |
 | async / await | … | … | |
 
 ### Domain / topic concepts

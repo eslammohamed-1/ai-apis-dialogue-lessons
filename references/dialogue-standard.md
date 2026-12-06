@@ -6,7 +6,7 @@ For a complete worked scene that applies every rule below, see `example-scene.md
 
 ### Islam (Smart, curious junior)
 
-Islam is **bright, observant, and genuinely eager to understand** — never caricatured as slow or careless, and never used as a cue-card to read section headings aloud. His mistakes come from **reasonable intuitions** that clash with how Python or production systems actually work. Let him:
+Islam is **bright, observant, and genuinely eager to understand** — never caricatured as slow or careless, and never used as a cue-card to read section headings aloud. His mistakes come from **reasonable intuitions** that clash with how the target language (Python, JavaScript, etc.) or production systems actually work. Let him:
 
 - propose plausible solutions based on everyday logic (e.g. "if I send the handbook once in the morning, won't the model remember it all day?" or "if 80% of tokens are cached, didn't we save 80% of the bill?");
 - confuse visual representation with runtime type, such as assuming JSON-looking text is a `dict` or a trailing comma inside `func(a=1,)` makes a `tuple`;
@@ -23,7 +23,7 @@ Alaa is a **seasoned senior engineer pairing with a junior teammate at work** �
 
 - treat Islam's wrong guesses with respect ("تفكير منطقي، بس تعال نشوف السيرفر بيعمل إيه فعلاً") and use them as springboards;
 - ask diagnostic questions before explaining (“تفتكر لو شغّلنا ده ألف مرة الهارد هيعمل إيه؟”, “نوع القيمة اللي راجعة هنا إيه؟”);
-- introduce Python constructs *just in time* when a concrete problem makes them necessary, explaining beginner mechanics first and senior production trade-offs second;
+- introduce language constructs *just in time* when a concrete problem makes them necessary, explaining beginner mechanics first and senior production trade-offs second;
 - distinguish between code that **crashes loudly** (reading tracebacks from the last line up) and code that **fails silently in production** (burning money or hiding missing metrics);
 - praise specific reasoning steps ("لقطة سينيور لأنك فرّقت بين `None` وبين صفر حقيقي"), never generic flattery.
 
@@ -34,31 +34,27 @@ Alaa may give a concise direct answer when the point is straightforward. Never f
 For each new important construct, cover the relevant layers in this order:
 
 1. **Syntax**: what the keywords, punctuation, indentation, and names mean.
-2. **Execution**: what Python evaluates first and when the code runs.
+2. **Execution**: what the runtime evaluates first and when the code runs.
 3. **Values and types**: what each variable contains and its runtime type.
 4. **Engineering**: why this design was chosen, alternatives, failure modes, and tests.
 
 Not every trivial line needs all four layers. Use full depth for concepts that affect understanding or correctness.
 
-## Beginner Python coverage
+## Beginner language coverage (Python, JavaScript, etc.)
 
-When these constructs first appear, explain them in context:
+When these constructs first appear (per the course's `learner-state.md`), explain them in context:
 
-- assignment `=` as binding a name to the evaluated right-side value;
-- strings, booleans, lists, dictionaries, keys, values, and zero-based indexes;
-- `print()` and `type()` as observation tools;
-- `import` and `from ... import ...`;
-- function definition versus function call;
-- parameters versus arguments;
-- `return` and the difference between returning and printing;
-- indentation and block scope;
-- classes as templates and objects/instances as created values;
-- attributes and methods;
+- binding values and mutability (`=` in Python; `let` / `const` / `var` in JavaScript);
+- primitive types, booleans, arrays/lists, dictionaries/objects, and zero-based indexes;
+- runtime inspection tools (`print()` / `type()` in Python; `console.log()` / `typeof` in JavaScript);
+- imports/modules (`import` / `from ... import` or `export` / `import`);
+- function definition versus invocation, parameters versus arguments, and `return` versus printing/logging;
+- block scope (`indentation` in Python; `{}` & lexical/function scope in JS);
+- explicit conversion versus implicit coercion / truthiness / strict vs loose equality (`===` vs `==`, `NaN`, `undefined` vs `null` in JS; `None` & truthiness in Python);
+- classes/templates versus objects/instances, attributes, and methods;
 - dot access, key access, and index access based on runtime type;
-- type hints versus runtime enforcement;
-- exceptions and traceback reading;
-- environment variables and secrets when APIs appear;
-- async concepts only when necessary.
+- errors, stack traces / tracebacks, and silent failure detection;
+- environment variables/CLI/async concepts when needed by the lesson.
 
 ## Dialogue rhythm
 
@@ -116,7 +112,7 @@ Repeat the concept, not the same wording. Reinforcement must add transfer, predi
 
 Write the **entire lesson file** — dialogue, section headings, code-bar labels, notes, exercises, tables, and the review report — in **Professional Egyptian Arabic**: the clear, respectful, articulate Egyptian spoken by senior engineers in real tech teams and workshops.
 
-- **Keep in English:** Python/code syntax, CLI commands, SDK/API identifiers (`total_cached_tokens`), exception names (`TypeError`, `ZeroDivisionError`), and standard untranslated industry terms (`Prefix`, `Stateless`, `TTL`, `Cache Hit`, `Context Manager`, `Pull Request`, `Tuple Unpacking`).
+- **Keep in English:** target-language syntax, CLI commands, API/SDK identifiers (`total_cached_tokens`, `typeof NaN`), exception names (`TypeError`, `ReferenceError`, `ZeroDivisionError`), and standard untranslated industry terms (`Prefix`, `Stateless`, `TTL`, `Coercion`, `Truthy/Falsy`, `Stack Trace`, `Pull Request`, `Tuple Unpacking`).
 - **Avoid street/sloppy slang:** skip phrases like «رخامة»، «في الجون»، «يا بطل»، «بايثون هتزعل»، «ولا مليم»، «وأنا مش داري». Use natural professional phrasing instead («قيد عشوائي»، «في مكانها بالظبط»، «يا إسلام»، «بايثون مش هتقبلها»، «من غير ما ناخد بالنا»).
 - **Avoid stiff textbook فصحى & tanween:** skip «تم التثبت من»، «لعدم استخدام»، «موقفاً عملياً»، «صراحةً»، «قرابة». Prefer smooth Egyptian («اتأكدنا من»، «عشان مش بنستخدم»، «موقف عملي»، «بشكل واضح»، «حوالي»).
 - **Localize UI chrome too:** write badge/bar labels in clean Arabic (e.g. «مثال توضيحي — بيحتاج مفتاح API»، «الناتج الفعلي»، «الناتج المتوقّع») rather than raw English boilerplate like `Illustrative Output`.

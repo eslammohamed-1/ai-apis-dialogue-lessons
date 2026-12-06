@@ -1,13 +1,13 @@
 ---
 name: beginner-dialogue-lesson
-description: "Create or rewrite programming and AI lessons as detailed, human mentor-junior dialogues in Egyptian Arabic between Alaa (experienced senior) and Islam (true beginner learner). Use when the learner is still learning Python or another programming language while also learning the lesson's technical topic, including multi-lesson course series that must remember what was already taught. Covers syntax, execution flow, data types, errors, libraries, API concepts, engineering decisions, testing, and production concerns step by step without mechanical repetition. Triggers: درس حواري، حوار علاء وإسلام، اشرح الدرس كحوار، حوّل الدرس لحوار، درس برمجة للمبتدئين، dialogue lesson, mentor dialogue."
+description: "Create or rewrite programming, CS, and AI lessons as detailed, human mentor-junior dialogues in Professional Egyptian Arabic between Alaa (experienced senior) and Islam (curious beginner learner). Works for Python, JavaScript/TypeScript, Web, Databases, AI APIs, or any multi-lesson course series that remembers prior lessons via learner-state.md. Covers syntax, execution flow, runtime types, errors, engineering decisions, testing, and production trade-offs step by step without mechanical repetition. Triggers: درس حواري، حوار علاء وإسلام، اشرح الدرس كحوار، حوّل الدرس لحوار، حوّل المحاضرة لحوار، شرح محاضرة، درس برمجة للمبتدئين، dialogue lesson, mentor dialogue."
 ---
 
 # Beginner Dialogue Lesson
 
 Create a complete lesson as a realistic teaching session between:
 
-- **إسلام**: a genuine beginner. His starting knowledge is defined by the learner state (see Course memory). Without a learner state, he does not understand Python syntax, data types, functions, classes, objects, imports, errors, SDK responses, or the lesson's advanced topic.
+- **إسلام**: a genuine beginner in the target course's scope. His starting knowledge is defined by the course's `learner-state.md` (see Course memory). Without a learner state, assume zero knowledge of the target language's syntax (Python, JavaScript, etc.), data types, functions, objects, errors, or the lesson's domain topic. Never cross-contaminate `learner-state.md` across separate courses (keep one per course folder).
 - **علاء**: an experienced senior software/AI engineer and patient teacher. He is an expert relative to Islam at every level used in the lesson: language basics, debugging, libraries, system design, testing, security, and production practice.
 
 ## Reference files
@@ -63,12 +63,12 @@ Lessons are often part of a series. Avoid re-teaching mastered basics in every l
 
 3. **Design the 6-stage learning journey**
    - Follow the 6-stage arc in `references/lesson-template.md`:
-     1. *Problem & intuition hook* (zero code, no CLI/KPI dump; surface Islam's smart intuitive misconception).
-     2. *Visual mental model* (analogy + flow/timeline + only the 2–3 core constraints).
-     3. *Incremental core code* (just-in-time Python, one novelty per scene, runtime trace + silent/crash bug contrast).
-     4. *Production function & reverse code review* (Islam explains the code to Alaa and spots edge cases).
-     5. *Hands-on lab, CLI execution & practice* (terminal commands, offline boundary/math verification, broken-code exercise, transfer challenge).
-     6. *Engineering reference & ecosystem* (decision tree, cross-provider comparison, full pricing/traps/troubleshooting tables).
+     1. *Problem & intuition hook* (zero code, no CLI/config dump; surface Islam's smart intuitive misconception).
+     2. *Visual mental model* (analogy + flow/timeline/snapshot cards + only the 2–3 core rules/constraints).
+     3. *Incremental core code* (just-in-time target language — Python, JavaScript, etc. — one novelty per scene, runtime trace + silent/crash bug contrast).
+     4. *Production function / realistic mini-feature & reverse code review* (Islam explains the code to Alaa and spots edge cases).
+     5. *Hands-on lab, runtime execution & practice* (terminal / Node / browser console commands, offline/local edge-case verification, real error reading, broken-code exercise, blank-page transfer challenge).
+     6. *Engineering reference & comparisons* (decision tree, myths, cross-lesson map, comparison against relevant alternatives — e.g. Gemini vs OpenAI/OpenRouter for AI APIs, or `===` vs `==` / Browser vs Node / `switch` vs `if-else` for JavaScript — plus limits/pricing tables when APIs apply, traps, troubleshooting, glossary, and full reference script).
    - Plan 3–4 **checkpoints** at stage transitions where Islam reasons first before revealing verification.
 
 4. **Draft the dialogue**
@@ -91,7 +91,7 @@ Lessons are often part of a series. Avoid re-teaching mastered basics in every l
    - Distinguish confirmed behavior from version-dependent SDK or provider behavior.
 
 7. **Verify the code for real**
-   - When a shell/code-execution tool is available, extract every code block marked runnable and actually run it (use a scratch folder; never real secrets). Confirm that printed outputs, types, and error messages shown in the lesson match the real run; fix the lesson when they differ.
+   - When a shell/code-execution tool is available, extract every code block marked runnable and actually run it using the target runtime (e.g., `python3` for Python, `node` for JavaScript — use a scratch folder; never real secrets). Confirm that printed outputs, types, and error messages shown in the lesson match the real run; fix the lesson when they differ.
    - Code needing paid APIs, network, or credentials: run what can run offline (parsing, validation, local logic), and label the rest as `illustrative — not executed`.
    - If no execution tool is available, label all code as not executed. Never write "tested" or "verified" otherwise.
 
@@ -106,10 +106,10 @@ Lessons are often part of a series. Avoid re-teaching mastered basics in every l
 
 ## Non-negotiable teaching rules
 
-- Teach the programming language and the advanced topic simultaneously.
-- **Never leave a code or CLI block "silent":** every Python snippet, terminal command block, cross-provider example, and CLI router must have human dialogue between علاء and إسلام walking through any new construct, execution order, types, and edge cases — never dump a code block with only a one-line footnote.
-- **Never skim Python fundamentals:** on first appearance (per learner state), teach `import` vs `from ... import`, Class (`Client`) vs Object (`Client()`), dunder variables (`__file__`, `__name__`), file handle `f` vs `f.read()`, `\n` & string rules, indentation scope, `def` parameters vs arguments, `return` vs `print`, dot vs `[]` access, CLI env vars, and `argparse` in real dialogue — never brush past them as assumed.
-- **Teach real traceback reading:** include a dedicated failure/debugging walkthrough reading multi-line Python tracebacks bottom-up and separating local/config errors from retryable vs non-retryable API failures.
+- Teach the target programming language and the lesson's technical topic simultaneously.
+- **Never leave a code or CLI block "silent":** every code snippet (Python, JS, SQL, etc.), terminal/console command block, comparison example, and CLI/entry script must have human dialogue between علاء and إسلام walking through any new construct, execution order, types, and edge cases — never dump a code block with only a one-line footnote.
+- **Never skim language fundamentals:** on first appearance (per the course's `learner-state.md`), teach core mechanics in real dialogue — in Python: `import`, `Class` vs `Object ()`, `__file__`/`__name__`, `with open`, `def`/`return` vs `print`, dot vs `[]`, `argparse`; in JavaScript/Web: `let`/`const`/`var`, primitive types vs objects, `console.log()`/`typeof`, conversion vs coercion (`Number()`, `NaN`), truthy/falsy, `===` vs `==`, functions/`return`, scope/hoisting, DOM/Browser vs Node runtime — never brush past what the current code uses as "obvious".
+- **Teach real error & stack-trace reading:** include a dedicated failure/debugging walkthrough reading real multi-line runtime errors (Python tracebacks bottom-up, or JS `TypeError`/`ReferenceError`/stack traces & silent bugs like `NaN` or `'1991' + 18`), plus retryable vs non-retryable service errors whenever external APIs are involved.
 - Do not turn Alaa into a lecturer who delivers long uninterrupted essays.
 - Do not make Islam ask perfect questions only to introduce headings.
 - Do not explain every closing bracket repeatedly.

@@ -11,10 +11,10 @@ Never write the 2 MB base64 font payload manually. Instead:
 
 ```sh
 python3 <skill_dir>/assets/wrap_html.py scratch/lesson_body.html \
-  -o lesson/04-prompt-caching.html \
-  --title "درس 04 · Prompt Caching" \
-  --page-left "درس 04 · Prompt Caching (علاء وإسلام)" \
-  --page-right "سلسلة AI APIs · Gemini أولاً" \
+  -o output/lesson.html \
+  --title "عنوان الدرس" \
+  --page-left "اسم الدرس · علاء وإسلام" \
+  --page-right "اسم الكورس أو السلسلة" \
   --placeholder "🔎 ابحث في الدرس..."
 ```
 
