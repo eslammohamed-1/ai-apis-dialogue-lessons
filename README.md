@@ -8,7 +8,8 @@
 |---|---|---|---|
 | 01 | **Function Calling** — الموديل والجرسون والمطبخ | [`01-function-calling.html`](lesson/01-function-calling.html) | [صفحة الفهرس الحية](https://eslammohamed-1.github.io/ai-apis-dialogue-lessons/) |
 | 02 | **Structured Outputs** — ضمان الشكل وفحص المعنى | [`02-structured-outputs.html`](lesson/02-structured-outputs.html) | [صفحة الفهرس الحية](https://eslammohamed-1.github.io/ai-apis-dialogue-lessons/) |
-| 04 | **Prompt Caching** — الثابت فوق والمتغيّر تحت | [`04-prompt-caching.html`](lesson/04-prompt-caching.html) | — |
+| 03 | **Reasoning & Thinking** — المسودة المخفية وميزانية التوكنز | [`03-reasoning.html`](lesson/03-reasoning.html) | [صفحة الفهرس الحية](https://eslammohamed-1.github.io/ai-apis-dialogue-lessons/) |
+| 04 | **Prompt Caching** — الثابت فوق والمتغيّر تحت | [`04-prompt-caching.html`](lesson/04-prompt-caching.html) | [صفحة الفهرس الحية](https://eslammohamed-1.github.io/ai-apis-dialogue-lessons/) |
 
 - متابعة تقدّم المتعلّم عبر السلسلة: [`lesson/learner-state.md`](lesson/learner-state.md)
 
@@ -24,6 +25,7 @@
 └── lesson/
     ├── 01-function-calling.html
     ├── 02-structured-outputs.html
+    ├── 03-reasoning.html
     ├── 04-prompt-caching.html
     └── learner-state.md        # ذاكرة الكورس والمفاهيم المتعلّمة
 ```

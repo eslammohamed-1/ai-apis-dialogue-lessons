@@ -4,7 +4,7 @@
 
 - **Course name:** سلسلة AI APIs · Gemini أولاً
 - **Language / main libraries:** Python 3.14, `google-genai` 1.73+ (Interactions API)
-- **Last updated after lesson:** L02 · Structured Outputs (`2026-12-06`)
+- **Last updated after lesson:** L03 · Reasoning & Thinking (`2026-12-06`)
 
 ## Lessons completed
 
@@ -12,6 +12,7 @@
 |---|---|---|---|
 | 01 | Function Calling *(full reference edition)* | `01-function-calling.py` / `step01_lookup_notes.py` | 2026-12-06 |
 | 02 | Structured Outputs *(full reference edition)* | `02-structured-outputs.py` / `Ticket` & `QuizCard` | 2026-12-06 |
+| 03 | Reasoning & Thinking *(full reference edition)* | `03-reasoning.py` / `answer_student` | 2026-12-06 |
 | 04 | Prompt Caching *(revised earlier as reference template)* | `04-prompt-caching.py` / `step04_cached_syllabus.py` | 2026-12-06 |
 
 ## Concept ledger
@@ -39,6 +40,10 @@
 | Chained comparison (`1 <= x <= 5`), `or`, `len()`, `in` / `not in` | introduced | L02 | Range checks, choice counts, `"order_id" in ticket` vs `.get()` |
 | `raise ValueError(...)` & `try / except (ValidationError, ValueError) as exc:` | introduced | L02 | Fail-fast domain guards + graceful queue handling in production |
 | `elif` branch + `.model_json_schema()`, `.model_validate_json()`, `.model_dump_json()` | introduced | L02 | Pydantic v2 serialize/validate round-trip + reading Pydantic Tracebacks |
+| `tuple` `(...)`, tuple unpacking `for a, b, c in ...:` | introduced | L03 | Fixed position candidates vs mutable lists |
+| `set` `{...}` / `set(...)`, `len(set(...))`, `!=`, `and`, `{}` vs `set()` | introduced | L03 | Detecting duplicate assignments automatically |
+| Inline conditional (`A if cond else B`), short-circuit `or []` / `or 0`, default param `= "quick"` | introduced | L03 | Protecting `for` loops against `TypeError: 'NoneType' object is not iterable` |
+| Dynamic dict assignment (`cfg[k] = v`) & `raise RuntimeError(...)` | introduced | L03 | Injecting `thinking_summaries` only for `"proof"` mode; failing loudly on `incomplete` |
 
 ### Domain / AI API concepts
 
@@ -54,6 +59,9 @@
 | Constrained Decoding (JSON Schema State Machine) & Shape ≠ Meaning | mastered | L02 | Schema guarantees syntax/types; app code validates logic/ranges (`QuizCard`, `Ticket`) |
 | Interactions API May 2026 `response_format` (`"type": "text"`, `"mime_type": "application/json"`, `"schema"`) | mastered | L02 | Replaces standalone `response_mime_type`; verified against December 2026 docs |
 | Gemini unsupported schema keywords (`minLength`, `maxLength`, `uniqueItems`) & `400 INVALID_ARGUMENT` | introduced | L02 | Stripped silently during server normalization; flatten schemas & validate in Python |
+| Thinking / Reasoning (`thinking_level`, `thinking_summaries`, hidden scratchpad) | mastered | L03 | Controlling latency/accuracy across `low`/`medium`/`high` (+ `minimal`/`xhigh`) |
+| Shared output cap (`max_output_tokens`) & `status == "incomplete"` + `total_thought_tokens` | mastered | L03 | Thought tokens billed at output rate; truncates answer if budget is choked |
+| `interaction.steps` (`thought` vs `model_output`) & Stateful vs Stateless `Thought Signatures` | mastered | L03 | Automatic via `previous_interaction_id`; manual resend required when `store=False` |
 
 ## Misconceptions log
 
@@ -66,9 +74,12 @@
 | Thought JSON Schema guarantees domain correctness (`category`, `urgency`, `correct_index`) | L02 | resolved in L02 (Shape vs Meaning + `ValueError` checks) |
 | Thought `"order_id": null`, missing key `{}`, and `""` behave the same | L02 | resolved in L02 (`in` operator vs `.get()` + `.strip()` check) |
 | Assumed Gemini server enforces Pydantic `min_length` / `uniqueItems` | L02 | resolved in L02 (normalized/stripped by Gemini grammar engine) |
+| Thought smaller `max_output_tokens` saves money safely on thinking models | L03 | resolved in L03 (causes `status="incomplete"` & still bills generated thoughts; lower `thinking_level` instead) |
+| Thought `step.summary` is literal raw thinking and is always a `list` | L03 | resolved in L03 (`summary` is diagnostic and can be `None`; guard with `step.summary or []`) |
+| Thought `thinking_summaries="none"` avoids thinking token charges | L03 | resolved in L03 (billed on `total_thought_tokens` at output rate regardless of summaries) |
 
-## Open gaps / next lesson (L03 · Streaming / Responses / Multimodal) should cover
+## Open gaps / next lessons (L05 · Streaming onward) should cover
 
-- Streaming structured outputs (`stream=True`, `step.delta`) and accumulating partial JSON / text events cleanly.
-- Combining `Function Calling` (L01) + `Structured Outputs` (L02) in multi-step pipelines.
-- Writing `.strip()` normalization helpers / Pydantic `@field_validator` when ready.
+- Streaming thinking & structured outputs (`stream=True`, `step.delta`, `thought_summary` vs `text` delta events) so users see progress immediately during reasoning.
+- Context managers (`with`), `Path`, and cache economics covered in L04 (already revised).
+- Combining `Function Calling` (L01) + `Structured Outputs` (L02) + `Reasoning` (L03) + `Prompt Caching` (L04) cleanly in multi-turn pipelines.
